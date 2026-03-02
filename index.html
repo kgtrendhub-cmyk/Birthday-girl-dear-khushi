@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dear Khushi 🎂</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 40px;
+}
+
+h1 {
+    font-size: 2.5em;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 30px yellow; }
+}
+
+img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto;
+    border: 6px solid white;
+    box-shadow: 0 0 25px white;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: white;
+    color: #ff4f81;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff4f81;
+    color: white;
+}
+
+.message {
+    margin-top: 25px;
+    font-size: 20px;
+    display: none;
+    width: 85%;
+    margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 Happy Birthday Dear Khushi 🎂</h1>
+
+    <!-- Photo file name must be photo.jpg -->
+    <img src="photo.jpg" alt="Khushi">
+
+    <button onclick="startCelebration()">Click Here Dear 💌</button>
+
+    <div class="message" id="msg">
+        🌸 Dear Khushi,<br><br>
+        Shayad mujhe thoda late pata chala...  
+        Par main bas itna kehna chahta hu ki tum bohot special ho 😊<br><br>
+        Aaj ka din tumhare naam —  
+        Hamesha aise hi haste rehna,  
+        kyunki tumhari smile sach me sabse best part h ✨<br><br>
+        Stay happy, stay blessed 💖<br><br>
+        Once again Happy Birthday Dear 🎈
+    </div>
+</div>
+
+<audio id="bgmusic" src="song.mp3"></audio>
+
+<script>
+function startCelebration() {
+    document.getElementById("msg").style.display = "block";
+    document.getElementById("bgmusic").play();
+    launchConfetti();
+}
+
+// Floating Hearts
+setInterval(function() {
+    var heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.style.position = "absolute";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    heart.style.fontSize = "24px";
+    heart.style.animation = "floatUp 4s linear";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}, 600);
+
+// Confetti Effect
+function launchConfetti() {
+    for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement("div");
+        confetti.innerHTML = "🎉";
+        confetti.style.position = "absolute";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-10px";
+        confetti.style.fontSize = "20px";
+        confetti.style.animation = "fall 3s linear";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+var style = document.createElement('style');
+style.innerHTML = `
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+@keyframes fall {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(110vh); }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
